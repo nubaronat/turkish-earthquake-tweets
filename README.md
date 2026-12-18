@@ -5,7 +5,7 @@ Annotations for tweets posted after the 6 February 2023 Kahramanmaraş earthquak
 ## Files
 
 - `llm_labels.jsonl` — Gemini 2.5 Flash labels (temperature 0) for 29,133 actionable tweets
-- `human_labels.jsonl` — human labels for 636 of the 637 test tweets (one tweet could not be located in the source dataset). Each tweet was labelled independently by two annotators (four annotators in total); disagreements were resolved by a third annotator and the final label is the majority vote.
+- `human_labels.jsonl` — human labels for 519 test tweets. The original test set had 637 tweets; tweets overlapping with the training data (exact duplicates and shared addresses, phone numbers or person names) were removed, leaving 520, and one of these could not be located in the source dataset. Each tweet was labelled independently by two annotators (four annotators in total); disagreements were resolved by a third annotator and the final label is the majority vote.
 
 ## Record format
 
@@ -18,7 +18,7 @@ Annotations for tweets posted after the 6 February 2023 Kahramanmaraş earthquak
 
 ## Inter-annotator agreement (before adjudication)
 
-Agreement on the 453 tweets labelled actionable (the set used in the paper):
+Agreement was computed on the original annotated set, before overlapping tweets were removed. Agreement on the 453 tweets labelled actionable:
 
 | Task | Cohen's κ |
 | :---- | :---- |
@@ -27,4 +27,4 @@ Agreement on the 453 tweets labelled actionable (the set used in the paper):
 | Entities (token-level BIO) | 0.929 (span F1 = 0.909) |
 
 Agreement on the actionable label itself was computed on all 637 tweets: Cohen's κ = 0.421.
-`human_labels.jsonl` contains all labelled tweets; use `actionable: true` to select the 453 actionable ones.
+`human_labels.jsonl` contains all released tweets; use `actionable: true` to select the 399 actionable ones.
